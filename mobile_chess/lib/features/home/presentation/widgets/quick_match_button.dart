@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/core/theme/app_pallete.dart';
 import 'package:mobile_chess/l10n/generated/app_localizations.dart';
 
@@ -14,6 +15,8 @@ class QuickMatchButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Material(
       color: AppPalette.transparentColor,
       child: InkWell(
@@ -23,7 +26,7 @@ class QuickMatchButton extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
           decoration: BoxDecoration(
-            color: AppPalette.accentColor,
+            color: colors.accent,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Row(
@@ -32,7 +35,7 @@ class QuickMatchButton extends StatelessWidget {
               Text(
                 AppLocalizations.of(context).quickMatch,
                 style: TextStyle(
-                  color: AppPalette.onAccentColor,
+                  color: colors.onAccent,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
@@ -40,7 +43,7 @@ class QuickMatchButton extends StatelessWidget {
               Text(
                 timeControl,
                 style: TextStyle(
-                  color: AppPalette.onAccentColor.withValues(alpha: 0.7),
+                  color: colors.onAccent.withValues(alpha: 0.7),
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),

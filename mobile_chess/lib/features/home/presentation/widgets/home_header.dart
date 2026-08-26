@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_chess/core/theme/app_pallete.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 
 class HomeHeader extends StatelessWidget {
   final String greeting;
@@ -19,6 +19,8 @@ class HomeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -28,8 +30,8 @@ class HomeHeader extends StatelessWidget {
             children: [
               Text(
                 greeting,
-                style: const TextStyle(
-                  color: AppPalette.accentColor,
+                style: TextStyle(
+                  color: colors.accent,
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                 ),
@@ -37,8 +39,8 @@ class HomeHeader extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 name,
-                style: const TextStyle(
-                  color: AppPalette.textColor,
+                style: TextStyle(
+                  color: colors.text,
                   fontSize: 26,
                   fontWeight: FontWeight.bold,
                 ),
@@ -50,12 +52,12 @@ class HomeHeader extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppPalette.accentColor),
+            border: Border.all(color: colors.accent),
           ),
           child: Text(
             '$rating',
-            style: const TextStyle(
-              color: AppPalette.accentColor,
+            style: TextStyle(
+              color: colors.accent,
               fontSize: 15,
               fontWeight: FontWeight.w600,
             ),
@@ -66,11 +68,11 @@ class HomeHeader extends StatelessWidget {
           onTap: onAvatarTap,
           child: CircleAvatar(
             radius: 20,
-            backgroundColor: AppPalette.surfaceRaisedColor,
+            backgroundColor: colors.surfaceRaised,
             child: Text(
               avatarLetter,
-              style: const TextStyle(
-                color: AppPalette.textColor,
+              style: TextStyle(
+                color: colors.text,
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
               ),

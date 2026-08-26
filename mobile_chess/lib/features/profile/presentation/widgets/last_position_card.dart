@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/core/theme/app_pallete.dart';
 import 'package:mobile_chess/core/common/widgets/mini_chess_board.dart';
 import 'package:mobile_chess/l10n/generated/app_localizations.dart';
@@ -20,13 +21,14 @@ class LastPositionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final colors = context.colors;
 
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppPalette.surfaceColor,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppPalette.lineColor),
+        border: Border.all(color: colors.line),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,8 +44,8 @@ class LastPositionCard extends StatelessWidget {
               children: [
                 Text(
                   l10n.vsOpponent(opponentName),
-                  style: const TextStyle(
-                    color: AppPalette.textColor,
+                  style: TextStyle(
+                    color: colors.text,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
@@ -51,8 +53,8 @@ class LastPositionCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   summary,
-                  style: const TextStyle(
-                    color: AppPalette.infoColor,
+                  style: TextStyle(
+                    color: colors.info,
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
                   ),
@@ -67,12 +69,12 @@ class LastPositionCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: AppPalette.lineColor),
+                        border: Border.all(color: colors.line),
                       ),
                       child: Text(
                         l10n.openReplay,
-                        style: const TextStyle(
-                          color: AppPalette.textColor,
+                        style: TextStyle(
+                          color: colors.text,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/core/theme/app_pallete.dart';
 
 class SettingsSegmentedControl<T> extends StatelessWidget {
@@ -39,6 +40,8 @@ class _Segment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Material(
       color: AppPalette.transparentColor,
       child: InkWell(
@@ -47,16 +50,16 @@ class _Segment extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           decoration: BoxDecoration(
-            color: isSelected ? AppPalette.accentSoftColor : AppPalette.surfaceColor,
+            color: isSelected ? colors.accentSoft : colors.surface,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: isSelected ? AppPalette.accentColor : AppPalette.lineColor,
+              color: isSelected ? colors.accent : colors.line,
             ),
           ),
           child: Text(
             label,
             style: TextStyle(
-              color: isSelected ? AppPalette.accentColor : AppPalette.textMutedColor,
+              color: isSelected ? colors.accent : colors.textMuted,
               fontSize: 14,
               fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
             ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_chess/core/theme/app_pallete.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/l10n/generated/app_localizations.dart';
 
 class AppNavagationBar extends StatelessWidget {
@@ -11,6 +11,7 @@ class AppNavagationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final colors = context.colors;
     final items = [
       (label: l10n.navPlay, activeIcon: Icons.extension, inactiveIcon: Icons.extension_outlined),
       (
@@ -30,9 +31,9 @@ class AppNavagationBar extends StatelessWidget {
     return Container(
       height: 72,
       decoration: BoxDecoration(
-        color: AppPalette.contrastDark,
+        color: colors.navBar,
       //  borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-        border: Border(top: BorderSide(color: AppPalette.lineColor)),
+        border: Border(top: BorderSide(color: colors.line)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -43,6 +44,7 @@ class AppNavagationBar extends StatelessWidget {
               label: items[index].label,
               activeIcon: items[index].activeIcon,
               inactiveIcon: items[index].inactiveIcon,
+              colors: colors,
             ),
         ],
       ),
@@ -54,9 +56,10 @@ class AppNavagationBar extends StatelessWidget {
     required String label,
     required IconData activeIcon,
     required IconData inactiveIcon,
+    required AppColors colors,
   }) {
     final isSelected = currentIndex == index;
-    final color = isSelected ? AppPalette.accentColor : AppPalette.textMutedColor;
+    final color = isSelected ? colors.accent : colors.textMuted;
 
     return InkWell(
       onTap: () => onTap(index),

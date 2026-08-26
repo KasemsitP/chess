@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_chess/core/theme/app_pallete.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/core/common/widgets/mini_chess_board.dart';
 import 'package:mobile_chess/core/common/widgets/secondary_action_button.dart';
 import 'package:mobile_chess/core/common/widgets/section_label.dart';
@@ -29,6 +29,7 @@ class _PuzzlesPageState extends State<PuzzlesPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final colors = context.colors;
     final trainingItems = [
       l10n.trainingEndgameDrills(12),
       l10n.trainingOpeningTrainer('Sicilian'),
@@ -36,15 +37,15 @@ class _PuzzlesPageState extends State<PuzzlesPage> {
     ];
 
     return Scaffold(
-      backgroundColor: AppPalette.backgroundColor,
+      backgroundColor: colors.background,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16.0),
           children: [
             Text(
               l10n.dailyPuzzle,
-              style: const TextStyle(
-                color: AppPalette.textColor,
+              style: TextStyle(
+                color: colors.text,
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
               ),
@@ -52,8 +53,8 @@ class _PuzzlesPageState extends State<PuzzlesPage> {
             const SizedBox(height: 4),
             Text(
               l10n.puzzleRatingStreak(1926, 14),
-              style: const TextStyle(
-                color: AppPalette.textMutedColor,
+              style: TextStyle(
+                color: colors.textMuted,
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
               ),
@@ -68,9 +69,9 @@ class _PuzzlesPageState extends State<PuzzlesPage> {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: AppPalette.surfaceColor,
+                  color: colors.surface,
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: AppPalette.lineColor),
+                  border: Border.all(color: colors.line),
                 ),
                 child: const MiniChessBoard(pieces: _dailyPuzzlePieces),
               ),
@@ -80,13 +81,13 @@ class _PuzzlesPageState extends State<PuzzlesPage> {
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AppPalette.surfaceRaisedColor,
+                  color: colors.surfaceRaised,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
                   l10n.puzzleStatusMateIn(1),
-                  style: const TextStyle(
-                    color: AppPalette.textColor,
+                  style: TextStyle(
+                    color: colors.text,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),

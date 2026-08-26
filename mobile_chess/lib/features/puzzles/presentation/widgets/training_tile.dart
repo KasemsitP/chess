@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/core/theme/app_pallete.dart';
 
 class TrainingTile extends StatelessWidget {
@@ -9,6 +10,8 @@ class TrainingTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Material(
       color: AppPalette.transparentColor,
       child: InkWell(
@@ -17,25 +20,25 @@ class TrainingTile extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
           decoration: BoxDecoration(
-            color: AppPalette.surfaceColor,
+            color: colors.surface,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppPalette.lineColor),
+            border: Border.all(color: colors.line),
           ),
           child: Row(
             children: [
               Expanded(
                 child: Text(
                   title,
-                  style: const TextStyle(
-                    color: AppPalette.textColor,
+                  style: TextStyle(
+                    color: colors.text,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
-              const Icon(
+              Icon(
                 Icons.chevron_right,
-                color: AppPalette.textMutedColor,
+                color: colors.textMuted,
                 size: 20,
               ),
             ],

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_chess/core/theme/app_pallete.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/core/common/widgets/section_label.dart';
 import 'package:mobile_chess/features/friends/presentation/widgets/friend_challenge_card.dart';
 import 'package:mobile_chess/features/friends/presentation/widgets/friend_list_tile.dart';
@@ -42,17 +42,18 @@ class _FriendsPageState extends State<FriendsPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final colors = context.colors;
 
     return Scaffold(
-      backgroundColor: AppPalette.backgroundColor,
+      backgroundColor: colors.background,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16.0),
           children: [
             Text(
               l10n.friendsTitle,
-              style: const TextStyle(
-                color: AppPalette.textColor,
+              style: TextStyle(
+                color: colors.text,
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
               ),
@@ -60,8 +61,8 @@ class _FriendsPageState extends State<FriendsPage> {
             const SizedBox(height: 4),
             Text(
               l10n.onlineNow(_onlineCount),
-              style: const TextStyle(
-                color: AppPalette.infoColor,
+              style: TextStyle(
+                color: colors.info,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
               ),

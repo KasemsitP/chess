@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/core/theme/app_pallete.dart';
 
 enum ChessPieceType { king, queen, rook, bishop, knight, pawn }
@@ -41,6 +42,8 @@ class MiniChessBoard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textMuted = context.colors.textMuted;
+
     return LayoutBuilder(
       builder: (context, constraints) {
         final gutter = showCoordinates ? _gutterWidth : 0.0;
@@ -99,7 +102,7 @@ class MiniChessBoard extends StatelessWidget {
                           child: Center(
                             child: Text(
                               '$rank',
-                              style: const TextStyle(color: AppPalette.textMutedColor, fontSize: 10),
+                              style: TextStyle(color: textMuted, fontSize: 10),
                             ),
                           ),
                         ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_chess/core/theme/app_pallete.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 
 class BoardThemeOption extends StatelessWidget {
   final String label;
@@ -19,6 +19,8 @@ class BoardThemeOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return GestureDetector(
       onTap: onTap,
       child: Column(
@@ -28,7 +30,7 @@ class BoardThemeOption extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
-                color: isSelected ? AppPalette.accentColor : AppPalette.lineColor,
+                color: isSelected ? colors.accent : colors.line,
                 width: isSelected ? 2 : 1,
               ),
             ),
@@ -64,7 +66,7 @@ class BoardThemeOption extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              color: isSelected ? AppPalette.accentColor : AppPalette.textMutedColor,
+              color: isSelected ? colors.accent : colors.textMuted,
               fontSize: 12,
               fontWeight: FontWeight.w600,
             ),

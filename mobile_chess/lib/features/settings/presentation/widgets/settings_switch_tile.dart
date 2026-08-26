@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_chess/core/theme/app_pallete.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 
 class SettingsSwitchTile extends StatelessWidget {
   final String title;
@@ -17,12 +17,14 @@ class SettingsSwitchTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: AppPalette.surfaceColor,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppPalette.lineColor),
+        border: Border.all(color: colors.line),
       ),
       child: Row(
         children: [
@@ -32,8 +34,8 @@ class SettingsSwitchTile extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
-                    color: AppPalette.textColor,
+                  style: TextStyle(
+                    color: colors.text,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
@@ -41,8 +43,8 @@ class SettingsSwitchTile extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  style: const TextStyle(
-                    color: AppPalette.textMutedColor,
+                  style: TextStyle(
+                    color: colors.textMuted,
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
                   ),
@@ -53,10 +55,10 @@ class SettingsSwitchTile extends StatelessWidget {
           Switch(
             value: value,
             onChanged: onChanged,
-            activeThumbColor: AppPalette.onAccentColor,
-            activeTrackColor: AppPalette.accentColor,
-            inactiveThumbColor: AppPalette.textMutedColor,
-            inactiveTrackColor: AppPalette.surfaceRaisedColor,
+            activeThumbColor: colors.onAccent,
+            activeTrackColor: colors.accent,
+            inactiveThumbColor: colors.textMuted,
+            inactiveTrackColor: colors.surfaceRaised,
           ),
         ],
       ),

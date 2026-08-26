@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_chess/core/theme/app_pallete.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/l10n/generated/app_localizations.dart';
 
 class ProfileStatsRow extends StatelessWidget {
@@ -17,17 +17,18 @@ class ProfileStatsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final colors = context.colors;
 
     return Row(
       children: [
-        Expanded(child: _StatTile(value: wins, label: l10n.statWins, color: AppPalette.winColor)),
+        Expanded(child: _StatTile(value: wins, label: l10n.statWins, color: colors.win)),
         const SizedBox(width: 10),
         Expanded(
-          child: _StatTile(value: draws, label: l10n.statDraws, color: AppPalette.infoColor),
+          child: _StatTile(value: draws, label: l10n.statDraws, color: colors.info),
         ),
         const SizedBox(width: 10),
         Expanded(
-          child: _StatTile(value: losses, label: l10n.statLosses, color: AppPalette.lossColor),
+          child: _StatTile(value: losses, label: l10n.statLosses, color: colors.loss),
         ),
       ],
     );
@@ -43,13 +44,15 @@ class _StatTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: AppPalette.surfaceColor,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppPalette.lineColor),
+        border: Border.all(color: colors.line),
       ),
       child: Column(
         children: [
@@ -60,8 +63,8 @@ class _StatTile extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             label,
-            style: const TextStyle(
-              color: AppPalette.textMutedColor,
+            style: TextStyle(
+              color: colors.textMuted,
               fontSize: 12,
               fontWeight: FontWeight.w500,
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/core/theme/app_pallete.dart';
 
 class SettingsNavTile extends StatelessWidget {
@@ -15,7 +16,8 @@ class SettingsNavTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isDestructive ? AppPalette.lossColor : AppPalette.textColor;
+    final colors = context.colors;
+    final color = isDestructive ? colors.loss : colors.text;
 
     return Material(
       color: AppPalette.transparentColor,
@@ -25,9 +27,9 @@ class SettingsNavTile extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
           decoration: BoxDecoration(
-            color: AppPalette.surfaceColor,
+            color: colors.surface,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppPalette.lineColor),
+            border: Border.all(color: colors.line),
           ),
           child: Row(
             children: [
@@ -38,7 +40,7 @@ class SettingsNavTile extends StatelessWidget {
                 ),
               ),
               if (!isDestructive)
-                const Icon(Icons.chevron_right, color: AppPalette.textMutedColor, size: 20),
+                Icon(Icons.chevron_right, color: colors.textMuted, size: 20),
             ],
           ),
         ),

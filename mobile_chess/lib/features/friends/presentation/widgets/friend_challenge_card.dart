@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/core/theme/app_pallete.dart';
 import 'package:mobile_chess/l10n/generated/app_localizations.dart';
 
@@ -19,13 +20,14 @@ class FriendChallengeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final colors = context.colors;
 
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppPalette.accentSoftColor,
+        color: colors.accentSoft,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppPalette.accentColor),
+        border: Border.all(color: colors.accent),
       ),
       child: Row(
         children: [
@@ -35,8 +37,8 @@ class FriendChallengeCard extends StatelessWidget {
               children: [
                 Text(
                   l10n.challengesYou(challengerName),
-                  style: const TextStyle(
-                    color: AppPalette.textColor,
+                  style: TextStyle(
+                    color: colors.text,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
@@ -44,8 +46,8 @@ class FriendChallengeCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   details,
-                  style: const TextStyle(
-                    color: AppPalette.textMutedColor,
+                  style: TextStyle(
+                    color: colors.textMuted,
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
                   ),
@@ -55,7 +57,7 @@ class FriendChallengeCard extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Material(
-            color: AppPalette.accentColor,
+            color: colors.accent,
             borderRadius: BorderRadius.circular(10),
             child: InkWell(
               onTap: onAccept,
@@ -64,8 +66,8 @@ class FriendChallengeCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 child: Text(
                   l10n.accept,
-                  style: const TextStyle(
-                    color: AppPalette.onAccentColor,
+                  style: TextStyle(
+                    color: colors.onAccent,
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),
@@ -84,9 +86,9 @@ class FriendChallengeCard extends StatelessWidget {
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: AppPalette.lineColor),
+                  border: Border.all(color: colors.line),
                 ),
-                child: const Icon(Icons.close, color: AppPalette.textMutedColor, size: 16),
+                child: Icon(Icons.close, color: colors.textMuted, size: 16),
               ),
             ),
           ),

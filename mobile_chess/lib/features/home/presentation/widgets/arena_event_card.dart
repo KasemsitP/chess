@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/core/theme/app_pallete.dart';
 
 class ArenaEventCard extends StatelessWidget {
@@ -17,6 +18,8 @@ class ArenaEventCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Material(
       color: AppPalette.transparentColor,
       child: InkWell(
@@ -25,9 +28,9 @@ class ArenaEventCard extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: AppPalette.surfaceColor,
+            color: colors.surface,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppPalette.lineColor),
+            border: Border.all(color: colors.line),
           ),
           child: Row(
             children: [
@@ -37,8 +40,8 @@ class ArenaEventCard extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
-                        color: AppPalette.textColor,
+                      style: TextStyle(
+                        color: colors.text,
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                       ),
@@ -46,8 +49,8 @@ class ArenaEventCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       subtitle,
-                      style: const TextStyle(
-                        color: AppPalette.textMutedColor,
+                      style: TextStyle(
+                        color: colors.textMuted,
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                       ),
@@ -60,12 +63,12 @@ class ArenaEventCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: AppPalette.accentColor),
+                  border: Border.all(color: colors.accent),
                 ),
                 child: Text(
                   countdown,
-                  style: const TextStyle(
-                    color: AppPalette.accentColor,
+                  style: TextStyle(
+                    color: colors.accent,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),

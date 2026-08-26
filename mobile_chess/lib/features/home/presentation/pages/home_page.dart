@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_chess/core/theme/app_pallete.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/core/common/widgets/secondary_action_button.dart';
 import 'package:mobile_chess/core/common/widgets/section_label.dart';
 import 'package:mobile_chess/features/home/presentation/widgets/arena_event_card.dart';
@@ -25,9 +25,10 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final colors = context.colors;
 
     return Scaffold(
-      backgroundColor: AppPalette.backgroundColor,
+      backgroundColor: colors.background,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16.0),
@@ -89,8 +90,8 @@ class _HomePageState extends State<HomePage> {
                   onTap: () {},
                   child: Text(
                     l10n.seeAll,
-                    style: const TextStyle(
-                      color: AppPalette.accentColor,
+                    style: TextStyle(
+                      color: colors.accent,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),

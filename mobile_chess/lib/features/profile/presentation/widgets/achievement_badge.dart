@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_chess/core/theme/app_pallete.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 
 class AchievementBadge extends StatelessWidget {
   final IconData? icon;
@@ -9,24 +9,26 @@ class AchievementBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: AppPalette.surfaceColor,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppPalette.lineColor),
+        border: Border.all(color: colors.line),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon ?? Icons.add, color: AppPalette.accentColor, size: 18),
+          Icon(icon ?? Icons.add, color: colors.accent, size: 18),
           const SizedBox(height: 6),
           Text(
             label,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: AppPalette.textColor,
+            style: TextStyle(
+              color: colors.text,
               fontSize: 11,
               fontWeight: FontWeight.w600,
             ),

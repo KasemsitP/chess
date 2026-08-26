@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/core/theme/app_pallete.dart';
 
 enum GameResult { win, loss, draw }
@@ -25,14 +26,14 @@ class RecentGameTile extends StatelessWidget {
     this.onTap,
   });
 
-  Color get _resultColor {
+  Color _resultColor(AppColors colors) {
     switch (result) {
       case GameResult.win:
-        return AppPalette.winColor;
+        return colors.win;
       case GameResult.loss:
-        return AppPalette.lossColor;
+        return colors.loss;
       case GameResult.draw:
-        return AppPalette.textMutedColor;
+        return colors.textMuted;
     }
   }
 
@@ -49,8 +50,10 @@ class RecentGameTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+    final resultColor = _resultColor(colors);
     final isPositive = ratingChange > 0;
-    final changeColor = isPositive ? AppPalette.winColor : AppPalette.lossColor;
+    final changeColor = isPositive ? colors.win : colors.loss;
     final changeText = isPositive ? '+$ratingChange' : '$ratingChange';
 
     return Material(
@@ -61,18 +64,18 @@ class RecentGameTile extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: AppPalette.surfaceColor,
+            color: colors.surface,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppPalette.lineColor),
+            border: Border.all(color: colors.line),
           ),
           child: Row(
             children: [
               CircleAvatar(
                 radius: 18,
-                backgroundColor: _resultColor.withValues(alpha: 0.18),
+                backgroundColor: resultColor.withValues(alpha: 0.18),
                 child: Text(
                   _resultLetter,
-                  style: TextStyle(color: _resultColor, fontWeight: FontWeight.bold),
+                  style: TextStyle(color: resultColor, fontWeight: FontWeight.bold),
                 ),
               ),
               const SizedBox(width: 12),
@@ -82,8 +85,8 @@ class RecentGameTile extends StatelessWidget {
                   children: [
                     Text(
                       opponentName,
-                      style: const TextStyle(
-                        color: AppPalette.textColor,
+                      style: TextStyle(
+                        color: colors.text,
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
                       ),
@@ -91,8 +94,8 @@ class RecentGameTile extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       '$endReason · $timeControl · $playedAt',
-                      style: const TextStyle(
-                        color: AppPalette.textMutedColor,
+                      style: TextStyle(
+                        color: colors.textMuted,
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                       ),

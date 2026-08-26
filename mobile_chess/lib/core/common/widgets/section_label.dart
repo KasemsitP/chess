@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_chess/core/theme/app_pallete.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 
 class SectionLabel extends StatelessWidget {
   final String text;
@@ -10,8 +10,8 @@ class SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: const TextStyle(
-        color: AppPalette.textMutedColor,
+      style: TextStyle(
+        color: context.colors.textMuted,
         fontSize: 12,
         fontWeight: FontWeight.w700,
         letterSpacing: 0.8,

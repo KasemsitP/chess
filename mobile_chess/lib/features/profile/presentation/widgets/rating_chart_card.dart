@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_chess/core/theme/app_pallete.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 
 class RatingChartCard extends StatelessWidget {
   final String title;
@@ -17,17 +17,18 @@ class RatingChartCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     final isPositive = change >= 0;
-    final changeColor = isPositive ? AppPalette.winColor : AppPalette.lossColor;
+    final changeColor = isPositive ? colors.win : colors.loss;
     final changeText = isPositive ? '+$change' : '$change';
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppPalette.surfaceColor,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppPalette.lineColor),
+        border: Border.all(color: colors.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,8 +38,8 @@ class RatingChartCard extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: const TextStyle(
-                  color: AppPalette.textMutedColor,
+                style: TextStyle(
+                  color: colors.textMuted,
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.8,
@@ -59,7 +60,7 @@ class RatingChartCard extends StatelessWidget {
             height: 110,
             width: double.infinity,
             child: CustomPaint(
-              painter: _RatingLinePainter(points: points),
+              painter: _RatingLinePainter(points: points, lineColor: colors.accent),
             ),
           ),
           const SizedBox(height: 8),
@@ -69,8 +70,8 @@ class RatingChartCard extends StatelessWidget {
               for (final label in monthLabels)
                 Text(
                   label,
-                  style: const TextStyle(
-                    color: AppPalette.textMutedColor,
+                  style: TextStyle(
+                    color: colors.textMuted,
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
                   ),
@@ -85,8 +86,9 @@ class RatingChartCard extends StatelessWidget {
 
 class _RatingLinePainter extends CustomPainter {
   final List<double> points;
+  final Color lineColor;
 
-  _RatingLinePainter({required this.points});
+  _RatingLinePainter({required this.points, required this.lineColor});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -121,8 +123,8 @@ class _RatingLinePainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            AppPalette.accentColor.withValues(alpha: 0.35),
-            AppPalette.accentColor.withValues(alpha: 0.0),
+            lineColor.withValues(alpha: 0.35),
+            lineColor.withValues(alpha: 0.0),
           ],
         ).createShader(Rect.fromLTWH(0, 0, size.width, size.height)),
     );
@@ -130,7 +132,7 @@ class _RatingLinePainter extends CustomPainter {
     canvas.drawPath(
       linePath,
       Paint()
-        ..color = AppPalette.accentColor
+        ..color = lineColor
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2.5
         ..strokeJoin = StrokeJoin.round
@@ -138,9 +140,10 @@ class _RatingLinePainter extends CustomPainter {
     );
 
     final lastPoint = offsetFor(points.length - 1);
-    canvas.drawCircle(lastPoint, 4, Paint()..color = AppPalette.accentColor);
+    canvas.drawCircle(lastPoint, 4, Paint()..color = lineColor);
   }
 
   @override
-  bool shouldRepaint(covariant _RatingLinePainter oldDelegate) => oldDelegate.points != points;
+  bool shouldRepaint(covariant _RatingLinePainter oldDelegate) =>
+      oldDelegate.points != points || oldDelegate.lineColor != lineColor;
 }

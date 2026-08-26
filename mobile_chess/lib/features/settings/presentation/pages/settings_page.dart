@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mobile_chess/core/common/cubits/locale/locale_cubit.dart';
 import 'package:mobile_chess/core/common/cubits/theme/theme_cubit.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/core/theme/app_pallete.dart';
 import 'package:mobile_chess/core/common/widgets/section_label.dart';
 import 'package:mobile_chess/features/settings/presentation/widgets/board_theme_option.dart';
@@ -33,6 +34,7 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final colors = context.colors;
     final locale = context.watch<LocaleCubit>().state;
     final themeMode = context.watch<ThemeCubit>().state;
 
@@ -43,15 +45,15 @@ class _SettingsPageState extends State<SettingsPage> {
     };
 
     return Scaffold(
-      backgroundColor: AppPalette.backgroundColor,
+      backgroundColor: colors.background,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16.0),
           children: [
             Text(
               l10n.settingsTitle,
-              style: const TextStyle(
-                color: AppPalette.textColor,
+              style: TextStyle(
+                color: colors.text,
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
               ),
@@ -120,11 +122,11 @@ class _SettingsPageState extends State<SettingsPage> {
             const SizedBox(height: 10),
             SettingsNavTile(title: l10n.signOut, isDestructive: true, onTap: () {}),
             const SizedBox(height: 24),
-            const Center(
+            Center(
               child: Text(
                 'GAMBIT 0.1.0 · build 240816',
                 style: TextStyle(
-                  color: AppPalette.textMutedColor,
+                  color: colors.textMuted,
                   fontSize: 11,
                   fontWeight: FontWeight.w500,
                 ),

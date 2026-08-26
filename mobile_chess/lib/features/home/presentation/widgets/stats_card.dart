@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_chess/core/theme/app_pallete.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/l10n/generated/app_localizations.dart';
 
 class StatsCard extends StatelessWidget {
@@ -27,24 +27,25 @@ class StatsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final colors = context.colors;
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: AppPalette.surfaceColor,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppPalette.lineColor),
+        border: Border.all(color: colors.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              _Stat(value: '$rating', label: ratingLabel, valueColor: AppPalette.accentColor),
-              _divider(),
+              _Stat(value: '$rating', label: ratingLabel, valueColor: colors.accent),
+              _divider(colors.line),
               _Stat(value: '${winRate.toStringAsFixed(0)}%', label: l10n.statsWinRate),
-              _divider(),
+              _divider(colors.line),
               _Stat(value: '$streak', label: l10n.statsStreak),
             ],
           ),
@@ -53,8 +54,8 @@ class StatsCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             l10n.statsSummary(wins, draws, losses, _totalGames),
-            style: const TextStyle(
-              color: AppPalette.textMutedColor,
+            style: TextStyle(
+              color: colors.textMuted,
               fontSize: 13,
               fontWeight: FontWeight.w500,
             ),
@@ -64,11 +65,11 @@ class StatsCard extends StatelessWidget {
     );
   }
 
-  Widget _divider() => Container(
+  Widget _divider(Color color) => Container(
         width: 1,
         height: 34,
         margin: const EdgeInsets.symmetric(horizontal: 14),
-        color: AppPalette.lineColor,
+        color: color,
       );
 }
 
@@ -81,6 +82,8 @@ class _Stat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,7 +91,7 @@ class _Stat extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              color: valueColor ?? AppPalette.textColor,
+              color: valueColor ?? colors.text,
               fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
@@ -96,8 +99,8 @@ class _Stat extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             label,
-            style: const TextStyle(
-              color: AppPalette.textMutedColor,
+            style: TextStyle(
+              color: colors.textMuted,
               fontSize: 12,
               fontWeight: FontWeight.w500,
             ),
@@ -117,6 +120,7 @@ class _WinLossBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     final hasGames = wins + draws + losses > 0;
     return ClipRRect(
       borderRadius: BorderRadius.circular(6),
@@ -125,12 +129,12 @@ class _WinLossBar extends StatelessWidget {
         child: hasGames
             ? Row(
                 children: [
-                  Expanded(flex: wins, child: Container(color: AppPalette.winColor)),
-                  Expanded(flex: draws, child: Container(color: AppPalette.textMutedColor)),
-                  Expanded(flex: losses, child: Container(color: AppPalette.lossColor)),
+                  Expanded(flex: wins, child: Container(color: colors.win)),
+                  Expanded(flex: draws, child: Container(color: colors.textMuted)),
+                  Expanded(flex: losses, child: Container(color: colors.loss)),
                 ],
               )
-            : Container(color: AppPalette.lineColor),
+            : Container(color: colors.line),
       ),
     );
   }

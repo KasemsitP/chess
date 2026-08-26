@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/core/theme/app_pallete.dart';
 
 class StartPuzzleButton extends StatelessWidget {
@@ -13,6 +14,8 @@ class StartPuzzleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Material(
       color: AppPalette.transparentColor,
       child: InkWell(
@@ -23,13 +26,13 @@ class StartPuzzleButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 18),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: AppPalette.accentColor,
+            color: colors.accent,
             borderRadius: BorderRadius.circular(14),
           ),
           child: Text(
             label,
-            style: const TextStyle(
-              color: AppPalette.onAccentColor,
+            style: TextStyle(
+              color: colors.onAccent,
               fontSize: 16,
               fontWeight: FontWeight.bold,
             ),

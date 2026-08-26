@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/core/theme/app_pallete.dart';
 
 class SecondaryActionButton extends StatelessWidget {
@@ -13,6 +14,8 @@ class SecondaryActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Material(
       color: AppPalette.transparentColor,
       child: InkWell(
@@ -22,15 +25,15 @@ class SecondaryActionButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 16),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: AppPalette.surfaceColor,
+            color: colors.surface,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppPalette.lineColor),
+            border: Border.all(color: colors.line),
           ),
           child: Text(
             label,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: AppPalette.textColor,
+            style: TextStyle(
+              color: colors.text,
               fontSize: 14,
               fontWeight: FontWeight.w600,
             ),

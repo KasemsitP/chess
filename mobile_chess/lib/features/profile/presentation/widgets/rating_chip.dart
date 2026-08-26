@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_chess/core/theme/app_pallete.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 
 class RatingChip extends StatelessWidget {
   final String label;
@@ -9,16 +9,18 @@ class RatingChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: AppPalette.surfaceRaisedColor,
+        color: colors.surfaceRaised,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Text(
         '$label $rating',
-        style: const TextStyle(
-          color: AppPalette.textColor,
+        style: TextStyle(
+          color: colors.text,
           fontSize: 12,
           fontWeight: FontWeight.w600,
         ),

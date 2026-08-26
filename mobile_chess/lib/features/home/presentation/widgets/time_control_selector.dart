@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_chess/core/theme/app_pallete.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 
 class TimeControlSelector extends StatelessWidget {
   final List<String> options;
@@ -15,6 +15,8 @@ class TimeControlSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return SizedBox(
       height: 44,
       child: ListView.separated(
@@ -32,16 +34,16 @@ class TimeControlSelector extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 18),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: isSelected ? AppPalette.accentSoftColor : AppPalette.surfaceColor,
+                color: isSelected ? colors.accentSoft : colors.surface,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: isSelected ? AppPalette.accentColor : AppPalette.lineColor,
+                  color: isSelected ? colors.accent : colors.line,
                 ),
               ),
               child: Text(
                 option,
                 style: TextStyle(
-                  color: isSelected ? AppPalette.accentColor : AppPalette.textMutedColor,
+                  color: isSelected ? colors.accent : colors.textMuted,
                   fontSize: 14,
                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                 ),

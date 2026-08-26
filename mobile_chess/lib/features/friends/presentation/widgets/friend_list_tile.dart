@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/core/theme/app_pallete.dart';
 import 'package:mobile_chess/l10n/generated/app_localizations.dart';
 
@@ -20,14 +21,14 @@ class FriendListTile extends StatelessWidget {
     required this.onChallenge,
   });
 
-  Color get _statusColor {
+  Color _statusColor(AppColors colors) {
     switch (status) {
       case FriendStatus.online:
-        return AppPalette.winColor;
+        return colors.win;
       case FriendStatus.inGame:
-        return AppPalette.warnColor;
+        return colors.warn;
       case FriendStatus.offline:
-        return AppPalette.textMutedColor;
+        return colors.textMuted;
     }
   }
 
@@ -45,13 +46,15 @@ class FriendListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final colors = context.colors;
+    final statusColor = _statusColor(colors);
 
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppPalette.surfaceColor,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppPalette.lineColor),
+        border: Border.all(color: colors.line),
       ),
       child: Row(
         children: [
@@ -60,10 +63,10 @@ class FriendListTile extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 18,
-                backgroundColor: AppPalette.surfaceRaisedColor,
+                backgroundColor: colors.surfaceRaised,
                 child: Text(
                   initial,
-                  style: const TextStyle(color: AppPalette.textColor, fontWeight: FontWeight.w600),
+                  style: TextStyle(color: colors.text, fontWeight: FontWeight.w600),
                 ),
               ),
               Positioned(
@@ -74,8 +77,8 @@ class FriendListTile extends StatelessWidget {
                   height: 10,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: _statusColor,
-                    border: Border.all(color: AppPalette.surfaceColor, width: 2),
+                    color: statusColor,
+                    border: Border.all(color: colors.surface, width: 2),
                   ),
                 ),
               ),
@@ -88,8 +91,8 @@ class FriendListTile extends StatelessWidget {
               children: [
                 Text(
                   name,
-                  style: const TextStyle(
-                    color: AppPalette.textColor,
+                  style: TextStyle(
+                    color: colors.text,
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                   ),
@@ -97,8 +100,8 @@ class FriendListTile extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text.rich(
                   TextSpan(
-                    style: const TextStyle(
-                      color: AppPalette.textMutedColor,
+                    style: TextStyle(
+                      color: colors.textMuted,
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                     ),
@@ -106,7 +109,7 @@ class FriendListTile extends StatelessWidget {
                       TextSpan(text: '$rating · '),
                       TextSpan(
                         text: _statusLabel(l10n),
-                        style: TextStyle(color: _statusColor, fontWeight: FontWeight.w600),
+                        style: TextStyle(color: statusColor, fontWeight: FontWeight.w600),
                       ),
                     ],
                   ),
@@ -125,12 +128,12 @@ class FriendListTile extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: AppPalette.lineColor),
+                  border: Border.all(color: colors.line),
                 ),
                 child: Text(
                   l10n.challenge,
-                  style: const TextStyle(
-                    color: AppPalette.infoColor,
+                  style: TextStyle(
+                    color: colors.info,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),

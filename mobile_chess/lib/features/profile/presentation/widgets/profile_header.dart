@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_chess/core/theme/app_pallete.dart';
+import 'package:mobile_chess/core/theme/app_colors.dart';
 import 'package:mobile_chess/features/profile/presentation/widgets/rating_chip.dart';
 
 class ProfileHeader extends StatelessWidget {
@@ -18,6 +18,8 @@ class ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -25,11 +27,11 @@ class ProfileHeader extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 26,
-              backgroundColor: AppPalette.surfaceRaisedColor,
+              backgroundColor: colors.surfaceRaised,
               child: Text(
                 avatarLetter,
-                style: const TextStyle(
-                  color: AppPalette.textColor,
+                style: TextStyle(
+                  color: colors.text,
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
                 ),
@@ -41,8 +43,8 @@ class ProfileHeader extends StatelessWidget {
               children: [
                 Text(
                   name,
-                  style: const TextStyle(
-                    color: AppPalette.textColor,
+                  style: TextStyle(
+                    color: colors.text,
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
@@ -50,8 +52,8 @@ class ProfileHeader extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   handle,
-                  style: const TextStyle(
-                    color: AppPalette.textMutedColor,
+                  style: TextStyle(
+                    color: colors.textMuted,
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
                   ),
