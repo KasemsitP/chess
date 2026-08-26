@@ -1,0 +1,138 @@
+{
+  "@@locale": "en",
+
+  "navPlay": "Play",
+  "navPuzzles": "Puzzles",
+  "navFriends": "Friends",
+  "navProfile": "Profile",
+  "navSettings": "Settings",
+
+  "greetingEvening": "Good evening",
+  "sectionTimeControl": "TIME CONTROL",
+  "challengeAFriend": "Challenge a friend",
+  "dailyPuzzle": "Daily puzzle",
+  "sectionRecentGames": "RECENT GAMES",
+  "seeAll": "See all",
+  "quickMatch": "Quick match",
+  "statsWinRate": "Win rate",
+  "statsStreak": "Streak",
+  "statsSummary": "{wins}W · {draws}D · {losses}L · {total} games",
+  "@statsSummary": {
+    "placeholders": {
+      "wins": {"type": "int"},
+      "draws": {"type": "int"},
+      "losses": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+
+  "puzzleRatingStreak": "Puzzle rating {rating} · {streak}-day streak",
+  "@puzzleRatingStreak": {
+    "placeholders": {
+      "rating": {"type": "int"},
+      "streak": {"type": "int"}
+    }
+  },
+  "startTodaysPuzzle": "Start today's puzzle",
+  "puzzleStatusMateIn": "White to move · mate in {n}",
+  "@puzzleStatusMateIn": {
+    "placeholders": {
+      "n": {"type": "int"}
+    }
+  },
+  "reset": "Reset",
+  "hint": "Hint",
+  "sectionTraining": "TRAINING",
+  "trainingEndgameDrills": "Endgame drills · {count} sets",
+  "@trainingEndgameDrills": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "trainingOpeningTrainer": "Opening trainer · {opening}",
+  "@trainingOpeningTrainer": {
+    "placeholders": {
+      "opening": {"type": "String"}
+    }
+  },
+  "trainingTacticsRush": "Tactics rush · {minutes} min",
+  "@trainingTacticsRush": {
+    "placeholders": {
+      "minutes": {"type": "int"}
+    }
+  },
+
+  "friendsTitle": "Friends",
+  "onlineNow": "{count} online now",
+  "@onlineNow": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "challengesYou": "{name} challenges you",
+  "@challengesYou": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "accept": "Accept",
+  "sectionAllFriends": "ALL FRIENDS",
+  "challenge": "Challenge",
+  "statusOnline": "online",
+  "statusInGame": "in game",
+  "statusOffline": "offline",
+
+  "ratingChartTitle": "BLITZ RATING · {days} DAYS",
+  "@ratingChartTitle": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+  "statWins": "Wins",
+  "statDraws": "Draws",
+  "statLosses": "Losses",
+  "sectionAchievements": "ACHIEVEMENTS",
+  "moreCount": "{count} more",
+  "@moreCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "sectionLastPosition": "LAST POSITION",
+  "monthMay": "May",
+  "monthJun": "Jun",
+  "monthJul": "Jul",
+  "monthAug": "Aug",
+  "vsOpponent": "vs {name}",
+  "@vsOpponent": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "wonByCheckmateOnMove": "Won by checkmate on move {move}",
+  "@wonByCheckmateOnMove": {
+    "placeholders": {
+      "move": {"type": "int"}
+    }
+  },
+  "openReplay": "Open replay",
+
+  "settingsTitle": "Settings",
+  "sectionBoardTheme": "BOARD THEME",
+  "boardThemeSlate": "Slate",
+  "boardThemeWood": "Wood",
+  "boardThemeHighContrast": "High contrast",
+  "sectionAppearance": "APPEARANCE",
+  "appearanceDark": "Dark",
+  "appearanceLight": "Light",
+  "moveSoundsTitle": "Move & capture sounds",
+  "moveSoundsSubtitle": "Distinct tone for check and mate",
+  "hapticFeedbackTitle": "Haptic feedback",
+  "hapticFeedbackSubtitle": "On illegal move and low clock",
+  "sectionAccount": "ACCOUNT",
+  "profileAndUsername": "Profile & username",
+  "privacy": "Privacy",
+  "blockedPlayers": "Blocked players",
+  "signOut": "Sign out",
+  "sectionLanguage": "LANGUAGE"
+}

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_chess/core/theme/app_pallete.dart';
+import 'package:mobile_chess/l10n/generated/app_localizations.dart';
 
 class AppNavagationBar extends StatelessWidget {
   final int currentIndex;
@@ -7,16 +8,25 @@ class AppNavagationBar extends StatelessWidget {
 
   const AppNavagationBar({super.key, required this.currentIndex, required this.onTap});
 
-  static const _items = [
-    (label: 'Play', activeIcon: Icons.extension, inactiveIcon: Icons.extension_outlined),
-    (label: 'Puzzles', activeIcon: Icons.auto_awesome, inactiveIcon: Icons.auto_awesome_outlined),
-    (label: 'Friends', activeIcon: Icons.groups, inactiveIcon: Icons.groups_outlined),
-    (label: 'Profile', activeIcon: Icons.person, inactiveIcon: Icons.person_outline),
-    (label: 'Settings', activeIcon: Icons.settings, inactiveIcon: Icons.settings_outlined),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final items = [
+      (label: l10n.navPlay, activeIcon: Icons.extension, inactiveIcon: Icons.extension_outlined),
+      (
+        label: l10n.navPuzzles,
+        activeIcon: Icons.auto_awesome,
+        inactiveIcon: Icons.auto_awesome_outlined,
+      ),
+      (label: l10n.navFriends, activeIcon: Icons.groups, inactiveIcon: Icons.groups_outlined),
+      (label: l10n.navProfile, activeIcon: Icons.person, inactiveIcon: Icons.person_outline),
+      (
+        label: l10n.navSettings,
+        activeIcon: Icons.settings,
+        inactiveIcon: Icons.settings_outlined,
+      ),
+    ];
+
     return Container(
       height: 72,
       decoration: BoxDecoration(
@@ -27,12 +37,12 @@ class AppNavagationBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          for (var index = 0; index < _items.length; index++)
+          for (var index = 0; index < items.length; index++)
             _navItem(
               index: index,
-              label: _items[index].label,
-              activeIcon: _items[index].activeIcon,
-              inactiveIcon: _items[index].inactiveIcon,
+              label: items[index].label,
+              activeIcon: items[index].activeIcon,
+              inactiveIcon: items[index].inactiveIcon,
             ),
         ],
       ),
